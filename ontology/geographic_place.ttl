@@ -1,0 +1,4 @@
+### GEOGRAPHIC PLACE AUTHORITY RECORD
+cco:GeoPlaceRecord a rdf:Class ;
+	rdfs:label "todo" ;
+	rdfs:comment "todo" .

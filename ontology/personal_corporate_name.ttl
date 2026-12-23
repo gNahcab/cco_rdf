@@ -1,0 +1,4 @@
+### PERSONAL AND CORPORATE NAME AUTHORITY RECORD 
+cco:PersonalCorporateName a rdf:Class ;
+	rdfs:label "todo" ;
+	rdfs:comment "todo" .

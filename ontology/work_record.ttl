@@ -1,0 +1,120 @@
+# referring to figure 25, page 203: Work Record: Impressionist Paintings
+
+@prefix rdf: <http://w3.org>.
+@prefix rdfs: <http://w3.org>.
+@prefix xsd: <http://w3.org>.
+@prefix cco: <http://catalogingculturalobjects.rdf>.
+
+
+cco:Name a rdf:Class ;
+	rdfs:label "todo" ;
+	rdfs:comment "todo" .
+
+### WORK RECORD
+cco:WorkRecord a rdf:Class ;
+	rdfs:label "Work Record" ;
+	rdfs:comment "A record of a piece of work in CCO." .
+
+# class
+cco:class a rdf:Property ;
+	rdfs:label "class" ;
+	rdfs:comment "a type of work-record" ;
+	rdfs:domain cco:WorkRecord ;
+	rdfs:range cco:TypeOfClasses .
+
+
+
+# work_type
+cco:work_type a rdf:Property ;
+	rdfs:label "todo" ;
+	rdfs:comment "todo" ;
+	rdfs:domain cco:Painting ;
+	rdfs:range cco:WorkType .
+
+# title | title type
+cco:title a rdf:Property ;
+	rdfs:label "todo" ;
+	rdfs:comment "todo" ;
+	rdfs:domain cco:Painting ;
+	rdfs:range cco:?? .
+
+# Creator
+cco:creator a rdf:Property ;
+	rdfs:label "todo" ;
+	rdfs:comment "todo" ;
+	rdfs:domain cco:Painting ;
+	rdfs:range cco:Creator .
+
+# Creation Date
+cco:creation_date a rdf:Property ;
+	rdfs:label "todo" ;
+	rdfs:comment "todo" ;
+	rdfs:domain cco:Painting ;
+	rdfs:range cco:Date .
+
+# Subject
+cco:subject a rdf:Property ;
+	rdfs:label "todo" ;
+	rdfs:comment "todo" ;
+	rdfs:domain cco:Painting ;
+	rdfs:range cco:??ControlledVocabulary?? .
+
+# Style
+cco:style a rdf:Property ;
+	rdfs:label "todo" ;
+	rdfs:comment "todo" ;
+	rdfs:domain cco:Painting ;
+	rdfs:range cco:??ControlledVocabulary?? .
+
+# Current Location
+cco:current_location a rdf:Property ;
+	rdfs:label "todo" ;
+	rdfs:comment "todo" ;
+	rdfs:domain cco:Painting ;
+	rdfs:range cco:GeoPlaceRecord .
+
+# Creation Location
+cco:creation_location a rdf:Property ;
+	rdfs:label "todo" ;
+	rdfs:comment "todo" ;
+	rdfs:domain cco:Painting ;
+	rdfs:range cco:PersonalCorporateRecord .
+
+# Measurements
+cco:measurements a rdf:Property ;
+	rdfs:label "todo" ;
+	rdfs:comment "todo" ;
+	rdfs:domain cco:Painting ;
+	rdfs:range cco:Measurements .
+
+
+# Materals and Techniques
+cco:materials_techniques a rdf:Property ;
+	rdfs:label "todo" ;
+	rdfs:comment "todo" ;
+	rdfs:domain cco:Painting ;
+	rdfs:range cco:Materials_Techniques .
+
+cco:Materials_Techniques a rdfs:Class ;
+    rdfs:label "Materials and Techniques" ;
+    rdfs:comment "Specify the matter, materials, or substances used to create a work, and the processes, techniques, and implements used to apply or form the materials, as appropriate."
+
+cco:materials a rdf:Property ;
+    rdfs:label "Materials" ;
+    rdfs:comment "Materials used to create work, see '3.2.2 Rules for Materials and Techniques'" ;
+    rdfs:domain cco:Materials_Techniques ;
+    rdfs:range xsd:string .
+    
+cco:techniques a rdf:Property ;
+    rdfs:label "Techniques" ;
+    rdfs:comment "Techniques used to create work, see '3.2.2 Rules for Materials and Techniques'" ;
+    rdfs:domain cco:Materials_Techniques ;
+    rdfs:range xsd:string .
+
+
+- Description: cco:description rdfs:type rdfs:comment
+
+<rdf:RDF
+	
+</rdf:RDF>
+
