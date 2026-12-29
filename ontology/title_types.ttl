@@ -1,0 +1,19 @@
+cco:TitleTypes a skos:ConceptScheme ;
+	skos:prefLabel "Title types"@en ;
+	rdfs:comment "This list contains all types of titles, see 1.1.1 under 'Title Type'" .
+
+cco:repository-title a cco:TitleType ;
+	skos:prefLabel "Repository title"@en ;
+	skos:inScheme cco:TitleTypes .
+
+cco:repository-title a cco:TitleType ;
+	skos:prefLabel "Inscribed title"@en ;
+	skos:inScheme cco:TitleTypes .
+
+cco:repository-title a cco:TitleType ;
+	skos:prefLabel "Creator's title"@en ;
+	skos:inScheme cco:TitleTypes .
+
+cco:repository-title a cco:TitleType ;
+	skos:prefLabel "Descriptive title"@en ;
+	skos:inScheme cco:TitleTypes .

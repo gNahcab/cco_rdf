@@ -1,17 +1,13 @@
-# referring to figure 25, page 203: Work Record: Impressionist Paintings
-
-@prefix rdf: <http://w3.org>.
-@prefix rdfs: <http://w3.org>.
-@prefix xsd: <http://w3.org>.
-@prefix cco: <http://catalogingculturalobjects.rdf>.
-
-
-cco:Name a rdf:Class ;
-	rdfs:label "todo" ;
-	rdfs:comment "todo" .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix aat: <http://vocab.getty.edu/aat/> .
+@prefix cco: <http://catalogingculturalobjects.rdf#> .
 
 ### WORK RECORD
-cco:WorkRecord a rdf:Class ;
+cco:WorkRecord a rdfs:Class ;
 	rdfs:label "Work Record" ;
 	rdfs:comment "A record of a piece of work in CCO." .
 
@@ -22,77 +18,89 @@ cco:class a rdf:Property ;
 	rdfs:domain cco:WorkRecord ;
 	rdfs:range cco:TypeOfClasses .
 
-
-
 # work_type
 cco:work_type a rdf:Property ;
-	rdfs:label "todo" ;
-	rdfs:comment "todo" ;
-	rdfs:domain cco:Painting ;
-	rdfs:range cco:WorkType .
+    rdfs:label "Work Type"@en ;
+    rdfs:comment "Work Type terminology should be controlled by using an authority file or controlled lists."@en ;
+    rdfs:domain cco:WorkRecord ;
+    rdfs:range skos:Concept ;
+    dcterms:source <http://getty.edu> ,
+                   <http://loc.gov> ;
+    rdfs:seeAlso aat:300264092 . # AAT Objects Facet
 
-# title | title type
+# title 
 cco:title a rdf:Property ;
-	rdfs:label "todo" ;
-	rdfs:comment "todo" ;
-	rdfs:domain cco:Painting ;
-	rdfs:range cco:?? .
+	rdfs:label "Title" ;
+	rdfs:comment "The Title element records the titles, identifying phrases, or names given to a work of art or architecture. It may be used for various kinds of titles or names. " ;
+    rdfs:domain cco:WorkRecord ;
+    rdfs:range cco:Title .
+
+# preferredTitle
+cco:preferredTitle a rdf:Property ;
+	rdfs:label "Preferred Title" ;
+	rdfs:comment "Preferred Title must be used when multiple titles exist." ;
+	rdfs:subPropertyOf cco:title ;
+    rdfs:domain cco:WorkRecord ;
+    rdfs:range cco:Title .
 
 # Creator
 cco:creator a rdf:Property ;
 	rdfs:label "todo" ;
 	rdfs:comment "todo" ;
-	rdfs:domain cco:Painting ;
+    rdfs:domain cco:WorkRecord ;
 	rdfs:range cco:Creator .
 
 # Creation Date
 cco:creation_date a rdf:Property ;
-	rdfs:label "todo" ;
-	rdfs:comment "todo" ;
-	rdfs:domain cco:Painting ;
-	rdfs:range cco:Date .
+	rdfs:label "Creation date" ;
+	rdfs:comment "The creation date or period of a work." ;
+    rdfs:domain cco:WorkRecord ;
+	rdfs:range cco:CreationDate .
 
-# Subject
+# Subjects
 cco:subject a rdf:Property ;
 	rdfs:label "todo" ;
 	rdfs:comment "todo" ;
-	rdfs:domain cco:Painting ;
-	rdfs:range cco:??ControlledVocabulary?? .
+	rdfs:domain cco:WorkRecord ;
+	rdfs:range cco:Subjects .
 
 # Style
 cco:style a rdf:Property ;
 	rdfs:label "todo" ;
 	rdfs:comment "todo" ;
-	rdfs:domain cco:Painting ;
-	rdfs:range cco:??ControlledVocabulary?? .
+    rdfs:domain cco:WorkRecord ;
+	rdfs:range cco:Style .
 
 # Current Location
 cco:current_location a rdf:Property ;
 	rdfs:label "todo" ;
 	rdfs:comment "todo" ;
-	rdfs:domain cco:Painting ;
-	rdfs:range cco:GeoPlaceRecord .
+    rdfs:domain cco:WorkRecord ;
+	rdfs:range cco:GeoPlaceName .
 
 # Creation Location
 cco:creation_location a rdf:Property ;
-	rdfs:label "todo" ;
+	rdfs:label "Creation location" ;
 	rdfs:comment "todo" ;
-	rdfs:domain cco:Painting ;
-	rdfs:range cco:PersonalCorporateRecord .
+    rdfs:domain cco:WorkRecord ;
+	rdfs:range cco:GeoPlaceRecord .
 
 # Measurements
 cco:measurements a rdf:Property ;
 	rdfs:label "todo" ;
 	rdfs:comment "todo" ;
-	rdfs:domain cco:Painting ;
+    rdfs:domain cco:WorkRecord ;
 	rdfs:range cco:Measurements .
 
+cco:Measurements a rdfs:Class ;
+    rdfs:label "Measurements" ;
+    rdfs:comment "todo"
 
 # Materals and Techniques
 cco:materials_techniques a rdf:Property ;
 	rdfs:label "todo" ;
 	rdfs:comment "todo" ;
-	rdfs:domain cco:Painting ;
+    rdfs:domain cco:WorkRecord ;
 	rdfs:range cco:Materials_Techniques .
 
 cco:Materials_Techniques a rdfs:Class ;
@@ -108,13 +116,8 @@ cco:materials a rdf:Property ;
 cco:techniques a rdf:Property ;
     rdfs:label "Techniques" ;
     rdfs:comment "Techniques used to create work, see '3.2.2 Rules for Materials and Techniques'" ;
-    rdfs:domain cco:Materials_Techniques ;
-    rdfs:range xsd:string .
+    rdfs:domain cco:WorkRecord ;
+    rdfs:domain cco:Materials_Techniques .
 
 
-- Description: cco:description rdfs:type rdfs:comment
-
-<rdf:RDF
-	
-</rdf:RDF>
 

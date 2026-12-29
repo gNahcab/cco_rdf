@@ -1,0 +1,13 @@
+cco:Materials_Techniques a rdfs:Class ;
+	rdfs:label "Materials and Techniques"
+	rdfs:comment "The materials and techniques used to create a work."
+
+cco:materials a rdf:Property ;
+	rdfs:label "Materials" ;
+	rdfs:domain cco:Materials_Techniques ;
+	rdfs:range skos:Concept .
+
+cco:techniques a rdf:Property ;
+	rdfs:label "Techniques" ;
+	rdfs:domain cco:Materials_Techniques ;
+	rdfs:range skos:Concept .

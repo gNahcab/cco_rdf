@@ -1,0 +1,15 @@
+cco:CreationDate a rdfs:Class ;
+	rdfs:label "Creation date" ;
+	rdfs:comment "The date or period during which something was created" ;
+
+cco:earlierst a rdf:Property ;
+	rdfs:label "Earliest Date"
+	rdfs:comment "The earliest possible date something happened."
+	rdfs:domain cco:CreationDate ;
+	rdfs:range rdfs:Literal .
+
+cco:latest a rdf:Property ;
+	rdfs:label "latest Date"
+	rdfs:comment "The latest possible date something happened."
+	rdfs:domain cco:CreationDate ;
+	rdfs:range rdfs:Literal .

@@ -1,0 +1,7 @@
+cco:descriptive_comment a rdf:Property ;
+	rdfs:label "descriptive comment" ;
+	rdfs:comment "This is a comment about the content of a rdfs:class" ;
+	rdfs:domain rdfs:Resource ;
+	rdfs:range xsd:string .
+
+

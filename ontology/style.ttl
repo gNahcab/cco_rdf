@@ -1,0 +1,6 @@
+# Style - Culture and Date according to Chapter 4
+cco:Style a rdfs:Class;
+	rdfs:label "StyleCultureDate"@en .
+	rdfs:comment "This element encompasses Style, Culture and Date of a work of art, according to Ch.4."@en
+
+
