@@ -1,12 +1,12 @@
-cco:Class a skos:ConceptScheme ;
-	rdfs:label "Classification of work"@en .
-	rdfs:comment "A class relates a specific work to others with similar characteristics, see Chapter 7."@en
+cco:TypeOfClasses a skos:ConceptScheme ;
+	rdfs:label "Classification of works"@en .
+	rdfs:comment "A class relates a specific work to others with similar characteristics, see Chapter 7."
 
 
-cco:Paintings a skos:Concept ;
+cco:Paintings a cco:WorkClassification ;
 	skos:inScheme cco:TypeOfClasses ;
 	skos:prefLabel "Paintings"@en .
 
-cco:EuropeanArt a skos:Concept ;
+cco:EuropeanArt a cco:WorkClassification ;
 	skos:inScheme cco:TypeOfClasses ;
 	skos:prefLabel "European Art"@en .

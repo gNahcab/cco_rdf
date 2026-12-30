@@ -1,13 +1,18 @@
 cco:Materials_Techniques a rdfs:Class ;
-	rdfs:label "Materials and Techniques"
-	rdfs:comment "The materials and techniques used to create a work."
+    rdfs:label "Materials and Techniques" ;
+    rdfs:comment "Specify the matter, materials, or substances used to create a work, and the processes, techniques, and implements used to apply or form the materials, as appropriate."
 
 cco:materials a rdf:Property ;
-	rdfs:label "Materials" ;
-	rdfs:domain cco:Materials_Techniques ;
+    rdfs:label "Materials" ;
+    rdfs:comment "Materials used to create work, see '3.2.2 Rules for Materials and Techniques'" ;
+    rdfs:domain cco:Materials_Techniques ;
+	rdfs:range skos:Concept .
+    
+cco:techniques a rdf:Property ;
+    rdfs:label "Techniques" ;
+    rdfs:comment "Techniques used to create work, see '3.2.2 Rules for Materials and Techniques'" ;
+    rdfs:domain cco:WorkRecord ;
 	rdfs:range skos:Concept .
 
-cco:techniques a rdf:Property ;
-	rdfs:label "Techniques" ;
-	rdfs:domain cco:Materials_Techniques ;
-	rdfs:range skos:Concept .
+
+

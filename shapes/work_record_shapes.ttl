@@ -1,0 +1,14 @@
+# TODO
+# see Organization of Data in 1.1.1: 
+# Work-type
+# 1.is required,
+# 2. should be recorded in a repeatable field.
+# 3. multiple work types: one should be flagged as preferred: PreferredWorkType is mandatory
+
+# Title
+# 1.is required,
+# 2. should be recorded in a repeatable field.
+# 3. multiple work types: one should be flagged as preferred: PreferredTitle is mandatory
+
+
+

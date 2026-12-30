@@ -16,29 +16,57 @@ cco:class a rdf:Property ;
 	rdfs:label "class" ;
 	rdfs:comment "a type of work-record" ;
 	rdfs:domain cco:WorkRecord ;
-	rdfs:range cco:TypeOfClasses .
+	rdfs:range cco:WorkClassification .
 
-# work_type
-cco:work_type a rdf:Property ;
+# WorkClassification
+cco:WorkClassification a rdfs:Class ;
+	rdfs:label "Work Classification"@en ;
+	rdfs:comment "A category relating a specific work to other works with similar characteristics." ;
+	rdfs:subClassOf skos:Concept .
+
+# workType
+cco:workType a rdf:Property ;
     rdfs:label "Work Type"@en ;
-    rdfs:comment "Work Type terminology should be controlled by using an authority file or controlled lists."@en ;
+    rdfs:comment "Specifies the type of work. Work Type terminology should be controlled by using an authority file or controlled lists."@en ;
     rdfs:domain cco:WorkRecord ;
     rdfs:range skos:Concept ;
-    dcterms:source <http://getty.edu> ,
-                   <http://loc.gov> ;
-    rdfs:seeAlso aat:300264092 . # AAT Objects Facet
+    dcterms:source
+        <http://www.getty.edu/research/conducting_research/vocabularies/aat/> ,
+        <https://guides.loc.gov/tgm-ii> ;
+    rdfs:seeAlso aat:300264092 .
+
+cco:preferredWorkType a rdf:Property ;
+    rdfs:label "Preferred Work Type" ;
+    rdfs:comment "Specificies the preferred Work Type. Preferred Work type is mandatory." ;
+    rdfs:subPropertyOf cco:workType ;
+    rdfs:domain cco:WorkRecord ;
+    rdfs:range skos:Concept .
+
+cco:alternativeWorkType a rdf:Property ;
+    rdfs:label "Alternative Work Type" ;
+    rdfs:comment "Specifies an alternative work type. Alternative Work Type is optional." ;
+    rdfs:subPropertyOf cco:workType ;
+    rdfs:domain cco:WorkRecord ;
+    rdfs:range skos:Concept .
 
 # title 
 cco:title a rdf:Property ;
-	rdfs:label "Title" ;
-	rdfs:comment "The Title element records the titles, identifying phrases, or names given to a work of art or architecture. It may be used for various kinds of titles or names. " ;
+    rdfs:label "Title" ;
+    rdfs:comment "Relates a work to a title, identifying phrase, or name given to it." ;
+    rdfs:domain cco:WorkRecord ;
+    rdfs:range cco:Title .
+
+cco:alternativeTitle a rdf:Property ;
+	rdfs:label "Alternative Title" ;
+	rdfs:comment "The alternative title is not required. The alternative title element records an alternative identifying phrases, or names given to a work of art or architecture. " ;
+	rdfs:subPropertyOf cco:title ;
     rdfs:domain cco:WorkRecord ;
     rdfs:range cco:Title .
 
 # preferredTitle
 cco:preferredTitle a rdf:Property ;
 	rdfs:label "Preferred Title" ;
-	rdfs:comment "Preferred Title must be used when multiple titles exist." ;
+	rdfs:comment "Preferred Title is required. The preferred title identifies phrases, or names given to a work of art or architecture. It may be used for various kinds of titles or names. The preferred title should be specific and concise, alternative titles may include more details. See 1.1.1 'Specificity'" ;
 	rdfs:subPropertyOf cco:title ;
     rdfs:domain cco:WorkRecord ;
     rdfs:range cco:Title .
@@ -87,14 +115,14 @@ cco:creation_location a rdf:Property ;
 
 # Measurements
 cco:measurements a rdf:Property ;
-	rdfs:label "todo" ;
+	rdfs:label "The measurements of the work." ;
 	rdfs:comment "todo" ;
     rdfs:domain cco:WorkRecord ;
 	rdfs:range cco:Measurements .
 
 cco:Measurements a rdfs:Class ;
     rdfs:label "Measurements" ;
-    rdfs:comment "todo"
+    rdfs:comment "todo" .
 
 # Materals and Techniques
 cco:materials_techniques a rdf:Property ;
@@ -102,22 +130,4 @@ cco:materials_techniques a rdf:Property ;
 	rdfs:comment "todo" ;
     rdfs:domain cco:WorkRecord ;
 	rdfs:range cco:Materials_Techniques .
-
-cco:Materials_Techniques a rdfs:Class ;
-    rdfs:label "Materials and Techniques" ;
-    rdfs:comment "Specify the matter, materials, or substances used to create a work, and the processes, techniques, and implements used to apply or form the materials, as appropriate."
-
-cco:materials a rdf:Property ;
-    rdfs:label "Materials" ;
-    rdfs:comment "Materials used to create work, see '3.2.2 Rules for Materials and Techniques'" ;
-    rdfs:domain cco:Materials_Techniques ;
-    rdfs:range xsd:string .
-    
-cco:techniques a rdf:Property ;
-    rdfs:label "Techniques" ;
-    rdfs:comment "Techniques used to create work, see '3.2.2 Rules for Materials and Techniques'" ;
-    rdfs:domain cco:WorkRecord ;
-    rdfs:domain cco:Materials_Techniques .
-
-
 

@@ -1,0 +1,16 @@
+:painting001 a cco:WorkRecord ;
+	cco:preferredTitle :title002 ;
+	cco:alternativeTitle :title001 ;
+	cco:class cco:Paintings, cco:EuropeanArt ;
+	cco:preferredWorkType aat:300033618 . 
+
+
+:title002 a cco:Title ;
+	cco:titleValue "Mona Lisa" ;
+	cco:titleType cco:repositoryTitle .
+
+:title001 a cco:Title ;
+	cco:titleValue "La Gioconda" ;
+	cco:titleType cco:repositoryTitle .
+
+

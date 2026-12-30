@@ -4,4 +4,10 @@ cco:descriptive_comment a rdf:Property ;
 	rdfs:domain rdfs:Resource ;
 	rdfs:range xsd:string .
 
+cco:source a rdf:Property ;
+	rdfs:label "Source" ;
+	rdfs:comment "Source of the value of this property.(see 1.2.2.4)" ;
+	rdfs:domain rdfs:Resource ;
+	rdfs:range xsd:string .
+
 

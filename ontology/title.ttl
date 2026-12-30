@@ -1,19 +1,24 @@
 cco:Title a rdfs:Class ;
 	rdfs:label "Title" ;
-	rdfs:comment "" ;
+	rdfs:comment "The title of a work. Either alternative or preferred." ;
 
-# title_type
-cco:title_type a rdf:Property ;
-    rdfs:label "Title Type"
-    rdfs:comment "The Title element records the titles, identifying phrases, or names given to a work of art or architecture. It may be used for various kinds of titles or names. "
+# TitleType
+cco:TitleType a rdfs:Class ;
+	rdfs:label "Title Type" ;
+	rdfs:comment "A category used to classify the title of a work." ;
+	rdfs:subClassOf skos:Concept .
+# titleType
+cco:titleType a rdf:Property ;
+    rdfs:label "Title Type" ;
+    rdfs:comment "Specifies the type of title assigned to a work." ;
+	rdfs:domain cco:Title ;
+	rdfs:range cco:TitleType .
 
+# titleValue
 cco:titleValue a rdf:Property ;
     rdfs:label "Title value"
-    rdfs:comment "This property is used to express the title-string in the data."
+    rdfs:comment "Specifies the textual value of a title."
     rdfs:domain cco:Title ;
     rdfs:range xsd:string .
 
-cco:titleType a rdf:Property ;
-	rdfs:label "Title type" ;
-	rdfs:domain cco:Title ;
-	rdfs:range skos:TitleType .
+
